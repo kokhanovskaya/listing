@@ -1,16 +1,18 @@
-export default function Listing({ items = [] }) {
+export default function Listing({ items }) {
+  if (!items || !items.length) return null;
+
   return (
     <div className="item-list">
       {items.map((item) => {
         const {
           listing_id,
-          url,
+          url = "#",
           MainImage,
-          title,
-          price,
-          quantity,
-          currency_code,
-        } = item;
+          title = "No title",
+          price = 0,
+          quantity = 0,
+          currency_code = "",
+        } = item || {};
 
         const shortTitle = title.length > 50 ? title.slice(0, 50) + "…" : title;
 
@@ -27,7 +29,7 @@ export default function Listing({ items = [] }) {
           <div className="item" key={listing_id}>
             <div className="item-image">
               <a href={url}>
-                <img src={MainImage?.url_570xN} alt={shortTitle} />
+                <img src={MainImage?.url_570xN || ""} alt={shortTitle} />
               </a>
             </div>
             <div className="item-details">

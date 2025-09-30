@@ -1,4 +1,4 @@
-export const items = JSON.parse([
+export const items = [
   {
     listing_id: 708099714,
     state: "active",
@@ -2223,4 +2223,4 @@ export const items = JSON.parse([
       full_width: null,
     },
   },
-]);
+];

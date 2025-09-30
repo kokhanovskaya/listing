@@ -1,4 +1,18 @@
-export default function Listing({ items }) {
+export interface item {
+  listing_id: number | string;
+  url?: string;
+  MainImage?: { url_570xN: string } | null;
+  title?: string;
+  price?: number | string;
+  quantity?: number;
+  currency_code?: string;
+}
+
+interface ListingProps {
+  items?: item[];
+}
+
+const Listing: React.FC<ListingProps> = ({ items }) => {
   if (!items || !items.length) return null;
 
   return (
@@ -42,4 +56,5 @@ export default function Listing({ items }) {
       })}
     </div>
   );
-}
+};
+export default Listing;
